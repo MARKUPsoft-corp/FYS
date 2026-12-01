@@ -236,6 +236,13 @@ export function AdminHome({ name }: Props) {
             </Link>
           )}
           <Link
+            to="/board/investisseurs"
+            className="inline-flex items-center gap-2 h-11 px-5 rounded-2xl bg-[#F2694A] hover:bg-[#e05a3b] text-white font-bold text-xs sm:text-sm shadow-md active:scale-98 transition-all cursor-pointer"
+          >
+            <Users className="size-4.5" />
+            Investisseurs &amp; Capital
+          </Link>
+          <Link
             to="/board/programs-admin"
             className="inline-flex items-center gap-2 h-11 px-5 rounded-2xl bg-secondary text-secondary-foreground font-bold text-xs sm:text-sm shadow-md hover:bg-secondary/90 active:scale-98 transition-all cursor-pointer"
           >
