@@ -918,7 +918,7 @@ InvestirPage.metadata = {
     url: 'https://www.fys-app.com/investir',
     images: [
       {
-        url: 'https://www.fys-app.com/og-investir.jpg',
+        url: 'https://www.fys-app.com/og-investir.png',
         width: 1200,
         height: 675,
       },
