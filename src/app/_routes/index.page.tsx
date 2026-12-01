@@ -1494,6 +1494,7 @@ const RootIndex: PageComponent = () => {
             <ul className="text-sm md:text-base text-muted-foreground space-y-4">
               <li><Link to="/lab" className="hover:text-primary transition-colors flex items-center gap-2">FYS Lab</Link></li>
               <li><Link to="/board/catalogue" className="hover:text-primary transition-colors flex items-center gap-2">{t('nav.catalogue')}</Link></li>
+              <li><Link to="/investir" className="hover:text-primary transition-colors flex items-center gap-2 font-semibold text-[#F2694A]">Devenir Partenaire (Capital 10%)</Link></li>
               <li><Link to="/board/profile" className="hover:text-primary transition-colors flex items-center gap-2">{t('nav.profile')}</Link></li>
               <li>
                 <Link to="/auth/login" className="hover:text-primary transition-colors flex items-center gap-1.5 text-xs opacity-70 hover:opacity-100 pt-2">

@@ -11,6 +11,7 @@ export const COLLECTIONS = {
   PROGRAMS: 'programs',
   USER_PROGRAMS: 'user_programs',
   EVENTS: 'events',
+  CAPITAL_APPLICATIONS: 'fys_capital_applications',
 } as const;
 
 // Sous-collection profil santé, chemin: users/{uid}/profile/main

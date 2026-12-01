@@ -242,5 +242,14 @@ service cloud.firestore {
       allow create: if true;
       allow read, delete: if isAdmin();
     }
+
+    // ------------------------------------------------------------------------
+    // FYS Capital Applications
+    // ------------------------------------------------------------------------
+
+    match /fys_capital_applications/{appId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
   }
 }
