@@ -906,4 +906,24 @@ const InvestirPage: PageComponent = () => {
   );
 };
 
+InvestirPage.path = '/investir';
+InvestirPage.metadata = {
+  title: 'Devenir Partenaire FYS — Ouverture Privée de 10 % du Capital',
+  description:
+    "FYS ouvre 10 % de son capital à des partenaires stratégiques pour aménager son atelier de production conforme ANOR à Yaoundé et accueillir les descentes sur le terrain.",
+  openGraph: {
+    title: 'Devenir Partenaire FYS — Ouverture Privée de 10 % du Capital',
+    description:
+      "Comprendre le capital simplement et rejoindre l'aventure FYS (atelier conforme ANOR, marchés institutionnels, vision industrielle).",
+    url: 'https://www.fys-app.com/investir',
+    images: [
+      {
+        url: 'https://www.fys-app.com/og-investir.jpg',
+        width: 1200,
+        height: 675,
+      },
+    ],
+  },
+};
+
 export default InvestirPage;
