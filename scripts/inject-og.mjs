@@ -16,29 +16,31 @@ for (const file of targets) {
   if (!fs.existsSync(file)) continue;
   let html = fs.readFileSync(file, 'utf8');
 
-  // Replace <title>...</title>
-  html = html.replace(/<title>[^<]*<\/title>/i, `<title>${OG_TITLE}</title>`);
+  // Remove ALL existing title, description, og:*, and twitter:* tags to avoid duplicates
+  html = html.replace(/<title>[^<]*<\/title>/gi, '');
+  html = html.replace(/<meta\s+[^>]*name=["']description["'][^>]*>/gi, '');
+  html = html.replace(/<meta\s+[^>]*property=["']og:[^"']+["'][^>]*>/gi, '');
+  html = html.replace(/<meta\s+[^>]*name=["']twitter:[^"']+["'][^>]*>/gi, '');
 
-  // Replace or inject meta tags
-  const replacements = [
-    [/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${OG_DESC}" />`],
-    [/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${OG_TITLE}" />`],
-    [/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${OG_DESC}" />`],
-    [/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${OG_IMAGE}" />`],
-    [/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${OG_URL}" />`],
-    [/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${OG_TITLE}" />`],
-    [/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${OG_DESC}" />`],
-    [/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${OG_IMAGE}" />`],
-  ];
+  const metaBlock = `
+  <title>${OG_TITLE}</title>
+  <meta name="description" content="${OG_DESC}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="${OG_URL}" />
+  <meta property="og:title" content="${OG_TITLE}" />
+  <meta property="og:description" content="${OG_DESC}" />
+  <meta property="og:image" content="${OG_IMAGE}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${OG_TITLE}" />
+  <meta name="twitter:description" content="${OG_DESC}" />
+  <meta name="twitter:image" content="${OG_IMAGE}" />
+</head>`;
 
-  for (const [regex, tag] of replacements) {
-    if (regex.test(html)) {
-      html = html.replace(regex, tag);
-    } else {
-      html = html.replace('</head>', `  ${tag}\n</head>`);
-    }
-  }
+  html = html.replace('</head>', metaBlock);
 
   fs.writeFileSync(file, html, 'utf8');
-  console.log(`Updated OG tags in ${file}`);
+  console.log(`Updated OG tags cleanly in ${file}`);
 }
