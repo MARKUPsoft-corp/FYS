@@ -11,7 +11,7 @@ const targets = [
 const OG_TITLE = 'Devenir Partenaire FYS — Ouverture Privée de 10 % du Capital';
 const OG_DESC =
   "FYS ouvre 10 % de son capital à des partenaires stratégiques pour aménager son atelier de production conforme ANOR à Yaoundé et accueillir les descentes sur le terrain.";
-const OG_IMAGE = 'https://www.fys-app.com/og-investir.png';
+const OG_IMAGE = 'https://www.fys-app.com/og-investir.jpg';
 const OG_URL = 'https://www.fys-app.com/investir';
 
 for (const file of targets) {
@@ -33,8 +33,9 @@ for (const file of targets) {
   <meta property="og:title" content="${OG_TITLE}" />
   <meta property="og:description" content="${OG_DESC}" />
   <meta property="og:image" content="${OG_IMAGE}" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="675" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${OG_TITLE}" />
   <meta name="twitter:description" content="${OG_DESC}" />
