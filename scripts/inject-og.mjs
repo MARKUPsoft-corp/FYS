@@ -4,6 +4,8 @@ import path from 'node:path';
 const targets = [
   path.resolve('static/investir/index.html'),
   path.resolve('dist/investir/index.html'),
+  path.resolve('.vercel/output/static/investir/index.html'),
+  path.resolve('dist/client/investir/index.html'),
 ];
 
 const OG_TITLE = 'Devenir Partenaire FYS — Ouverture Privée de 10 % du Capital';
